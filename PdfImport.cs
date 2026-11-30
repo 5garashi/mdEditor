@@ -253,7 +253,7 @@ internal static partial class PdfImport
             foreach (var formula in shapes.Formulas.Where(formula => !formula.Display))
             {
                 var file = SaveSvg(FigureSvg(page, formula.Box, states.Value, formula: true));
-                inlines.Add($"![{EscapeAlt(FormulaText(formula))}]({Uri.EscapeDataString(imagesName)}/{file})");
+                inlines.Add($"![{EscapeAlt(FormulaText(formula))}]({LinkPath.Part(imagesName)}/{file})");
                 letters.Add(Placeholder(formula, (char)(0xE000 + inlines.Count - 1), page.Letters));
             }
 
@@ -656,7 +656,7 @@ internal static partial class PdfImport
                 switch (kind)
                 {
                     case ItemKind.Image:
-                        markdown.Append(Picture(item, $"{Uri.EscapeDataString(imagesName)}/{item.Text}", columnLeft, columnRight));
+                        markdown.Append(Picture(item, $"{LinkPath.Part(imagesName)}/{item.Text}", columnLeft, columnRight));
                         break;
                     case ItemKind.Bullet:
                     case ItemKind.Numbered:
@@ -711,7 +711,7 @@ internal static partial class PdfImport
                 }
 
                 Anchor(item);
-                markdown.Append(item.Kind == ItemKind.Image ? $"![]({Uri.EscapeDataString(imagesName)}/{item.Text})" : EscapeListNumber(item.Text));
+                markdown.Append(item.Kind == ItemKind.Image ? $"![]({LinkPath.Part(imagesName)}/{item.Text})" : EscapeListNumber(item.Text));
                 plainPages.Add(item.Page);
                 lists.Clear();
                 previousToc = false;

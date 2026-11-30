@@ -3,7 +3,7 @@
   概要 / Description: mdEditor を変えたときに、どのテストを動かし、どう報告するか / Which tests to run when mdEditor changes, and how to report them
   作成者 / Author: 5garashi.com設計事務所 / 5garashi.com Design Office
   作成日 / Created: 2026-11-02
-  版 / Version: 1.0.25
+  版 / Version: 1.0.26
   ライセンス / License: MIT
   SPDX-License-Identifier: MIT
 -->
@@ -51,6 +51,18 @@ mdEditor のファイルを変えたら、この文書に従ってテストを�
 - 保存のダイアログ（「名前を付けて保存」「PDFに保存」「HTMLに保存」「PNGに保存」「Wordに保存」、自動修正のルールの「書き出す…」）は、`SaveDialogName.Show` で開く。ファイル名の拡張子より前を選ぶ。新しく保存のダイアログを足すときも、これで開く。
 - `test_release_1025.py`（`run.cmd mdeditor -k test_release_1025`、約 1 分）を動かす。開いたとき、「ファイルの種類」の一覧で選んだとき、クリックと Alt+N で入ったときの選び方を確かめる。テストの間は、マウスとキーボードに触らない（本物の操作でダイアログを動かすため）。
 - 選ぶ範囲を変えたときは、拡大した画面の写しでも確かめる（選んだ部分は、色の付いた背景で見える）。
+
+## 「名前_files」へのリンクの書き方を変えたとき
+
+- mdEditor が書くファイルへのリンク（PDF・Word・HTML・メール・ノートブックの取り込み、画像を開いたとき、別名で保存、配布用 ZIP）は、`LinkPath.cs` で作る。名前はそのまま書き、リンクを壊す文字（空白・括弧・%・#・& など）だけを %XX にする（VS Code の Markdown 拡張機能と同じ考え方。`<…>` で囲まないのは、同じパスを HTML の `src` にも書くため）。新しくリンクを書く所を足すときも、これを使う。
+- `test_release_1026.py` の `name_as_it_is` を含む 7 件（`run.cmd mdeditor -k name_as_it_is`、約 1 分）と `test_sharing_zip_links_copied_files_with_the_name_as_it_is` を動かす。日本語と記号の名前で、書いたリンクと、プレビューで画像が読み込まれることを確かめる。1.0.25 までの %XX のリンクを読めることも確かめる。
+- 読む側（`ResolveLocalFile` など）は %XX を元に戻してから探すため、どちらの書き方も読める。読む側を変えたときは、前の版の書き方のリンクも確かめる。
+
+## 印刷を変えたとき
+
+- 印刷は、`MainWindow.xaml.cs` の `PrintDocumentAsync` がプレビューを昼の配色で描き直し、`wwwroot/app.js` の `startPrint` が Edge の印刷画面を開く（`window.print()`。印刷画面を閉じるまで戻らない）。閉じたら、ページが `printClosed` を送り、画面を元に戻す。
+- `test_release_1026.py`（`run.cmd mdeditor -k test_release_1026`、約 1 分）を動かす。本物のキーの Ctrl+P（どの表示でも、別ウィンドウのプレビューでも）、ダークでも印刷画面のページが白いこと、閉じた後に画面が戻ること、ショートカットをオフにしたときとダイアログを開いているときの Ctrl+P が何もしないことを確かめる。プリンターには送らない（印刷画面の「キャンセル」で閉じる）。テストの間は、マウスとキーボードに触らない。
+- 印刷の見た目（ブラウザーのヘッダーとフッターが出ないこと、ページ番号、余白）を変えたときは、印刷画面の写しを拡大して確かめる。Edge は、ページが余白を埋めないと、日付・題名・アドレスを余白に入れる。
 
 ## 訳を変えたとき
 

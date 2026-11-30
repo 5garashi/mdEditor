@@ -21,7 +21,7 @@ tags: [markdown, windows, wpf, webview2]
 
 [English](./README.md) | [日本語](./README.ja.md) | 简体中文
 
-版本 / Version: 1.0.25（更改记录 / Changes: [CHANGELOG.md](./CHANGELOG.md)）
+版本 / Version: 1.0.26（更改记录 / Changes: [CHANGELOG.md](./CHANGELOG.md)）
 
 ## 特点
 
@@ -32,7 +32,7 @@ tags: [markdown, windows, wpf, webview2]
 - **编辑器和查看器合二为一**：在左边写的内容会立即显示在右边的预览中。两边同步滚动，使用查找和替换或标题链接跳转时也保持一致。把任意一边扩展到填满窗口，就可以只当作编辑器或只当作查看器使用。
 - **在一个显示器上写，在另一个显示器上读**：可以在第二个显示器上用单独的窗口打开预览，并最大化或全屏显示。编辑区和预览仍然按行同步滚动。在宽屏上，正文保持易读的宽度，而表格和图表会展开。下次启动时会恢复窗口位置。
 - **图表、公式和表格所见即所得**：流程图、时序图、甘特图、饼图等 Mermaid 图表，KaTeX 公式，表格，任务列表以及文档中的图像都会显示在预览中。
-- **导出为 PDF 和 HTML**：可以把预览按原样保存为 PDF，包括图表和公式，纸张为 A4 或 Letter（默认根据地区自动选择）。PDF 带有标签，保留标题、段落、列表和表格的区别，读屏软件可以按其朗读，在 mdEditor 中重新打开时也会照样恢复。也可以保存为一个独立的 HTML 文件，用于发送邮件或放到网上。
+- **导出为 PDF 和 HTML**：可以把预览按原样保存为 PDF，包括图表和公式，纸张为 A4 或 Letter（默认根据地区自动选择）。PDF 带有标签，保留标题、段落、列表和表格的区别，读屏软件可以按其朗读，在 mdEditor 中重新打开时也会照样恢复。也可以保存为一个独立的 HTML 文件，用于发送邮件或放到网上。还可以按同样的外观用打印机打印（Ctrl+P）。
 - **打开和保存多种格式**：Word、PDF、HTML、网页、电子邮件、CSV、JSON、Jupyter Notebook 和图像可以作为 Markdown 打开，“另存为”还可以保存为 PNG、Word、CSV、JSON、Jupyter Notebook、用于分发的 ZIP 等。
 - **写法随时可查**：按 F1 可以列出 Markdown 的写法，并把示例插入编辑区。
 - **不怕编码问题**：除了 UTF-8，也能识别并打开 Shift_JIS、EUC-JP 等旧文件，推测编码或有字符无法读取时会提示。也可以选择保存时使用的编码。
@@ -165,6 +165,7 @@ mdEditor 能打开的其他类型（.txt、.html、.htm、.docx、.eml、.csv、
   - 副本保存在自动备份存放副本的位置。没有更改的文档只保存文件的位置。在“设置”中关闭自动备份后，不保存副本，也不显示这个按钮。
 - **Ctrl+S**：保存。
 - **Ctrl+Shift+S**：另存为。
+- **打印 / Ctrl+P**：只打印预览，使用与 PDF 相同的白色页面、纸张和页码。可以在 Edge 的打印界面中选择打印机、份数、页面和方向；关闭打印界面后，界面恢复原样。无论使用按钮还是按键（可在“按键操作”中更改），都不会打印编辑区和按钮。
 - **PDF**：把排版后的预览导出为 PDF。
 - **PNG / Ctrl+Shift+G**：以白天配色把预览保存为图片（PNG）；长文档分为 名称-1.png、名称-2.png 等。
 - **Word / Ctrl+Shift+D**：导出 Word 文档（.docx）。标题、段落、列表、引用、代码、表格、链接和图像使用 Word 自带的样式，因此 Word 的导航窗格和目录功能可以使用。图表和公式以预览中的图片放入（在 Word 中不能编辑）。
@@ -241,6 +242,7 @@ mdEditor 能打开的其他类型（.txt、.html、.htm、.docx、.eml、.csv、
 | 设置 | Ctrl+Shift+O | 朗读／暂停、停止（开启朗读时） | Ctrl+Shift+Y / Ctrl+Shift+U |
 | 在单独窗口中显示预览／返回主窗口 | Ctrl+Shift+3 | 保存为 HTML | Ctrl+Shift+M |
 | 打开 URL | Ctrl+Shift+K | 保存为 PNG／保存为 Word | Ctrl+Shift+G / Ctrl+Shift+D |
+| 打印 | Ctrl+P | | |
 
 `Esc` 始终会停止朗读、恢复布局或退出全屏。每个按钮的提示和提供给屏幕阅读器的信息（`aria-keyshortcuts`）都会显示当前的按键。
 

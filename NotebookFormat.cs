@@ -52,7 +52,7 @@ internal static class NotebookFormat
             Directory.CreateDirectory(Path.Combine(assets, imagesName));
             var file = $"image{++images}{extension}";
             File.WriteAllBytes(Path.Combine(assets, imagesName, file), Convert.FromBase64String(Regex.Replace(base64, @"\s", string.Empty)));
-            return $"{Uri.EscapeDataString(imagesName)}/{file}";
+            return $"{LinkPath.Part(imagesName)}/{file}";
         }
 
         var parts = new List<string>();
