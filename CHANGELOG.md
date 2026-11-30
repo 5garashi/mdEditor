@@ -12,7 +12,7 @@
 
 The version number lives in [VERSION](./VERSION). Add each new version at the top, with a `## version — date` heading (used as the GitHub Release notes).
 
-## 1.0.26 — 2026-11-30
+## 1.0.26 — 2026-12-01
 
 - 印刷を足した。ツールバーの「印刷」か Ctrl+P で、プレビューだけを、PDF と同じく昼の配色の白地で、用紙（A4・Letter）とページ番号の設定どおりに印刷する。Edge の印刷画面で、プリンター・部数・ページ・用紙の向きを選べる。印刷画面を閉じると、画面は元に戻る。キーは「キー操作」で変えられる。別ウィンドウのプレビューで Ctrl+P を押しても印刷する。
 - Ctrl+P を押すと、押したときの画面（ボタン・編集欄を含む）がそのまま印刷されていたのを直した。ショートカットをオフにしたときや、ダイアログを開いているときの Ctrl+P は、何もしない。
