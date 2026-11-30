@@ -21,7 +21,7 @@ A Windows app that opens Markdown files and lets you edit the text side by side 
 
 English | [日本語](./README.ja.md) | [简体中文](./README.zh-CN.md)
 
-Version: 1.0.24 (Changes: [CHANGELOG.md](./CHANGELOG.md))
+Version: 1.0.26 (Changes: [CHANGELOG.md](./CHANGELOG.md))
 
 ## Highlights
 
@@ -32,7 +32,7 @@ An editor that shows the formatted result right beside the Markdown you are writ
 - **Editor and viewer in one**: what you write on the left appears at once in the preview on the right. Both sides scroll together, and stay in step when you move with find/replace or heading links. Expand either side to fill the window to use it as just an editor or just a viewer.
 - **Write on one display, read on another**: open the preview in its own window and maximize it, or make it full screen, on a second display. The editor and the preview still scroll together, matched line by line. On a wide screen the text keeps a readable width while tables and diagrams spread out. The window's place is remembered for next time.
 - **Diagrams, charts, math, and tables as they look**: Mermaid diagrams such as flowcharts, sequence diagrams, Gantt charts, and pie charts, KaTeX math, tables, task lists, and images in the document appear in the preview.
-- **Export to PDF and HTML**: save the preview as a PDF exactly as it looks, diagrams and math included, on A4 or Letter paper (chosen automatically by region at first). The PDF is tagged: it keeps what is a heading, a paragraph, a list, or a table, so screen readers can follow it and opening it again in mdEditor brings them back. Or save it as one self-contained HTML file to email or put on the web.
+- **Export to PDF and HTML**: save the preview as a PDF exactly as it looks, diagrams and math included, on A4 or Letter paper (chosen automatically by region at first). The PDF is tagged: it keeps what is a heading, a paragraph, a list, or a table, so screen readers can follow it and opening it again in mdEditor brings them back. Or save it as one self-contained HTML file to email or put on the web. You can also print the preview as it looks (Ctrl+P).
 - **Open and save many formats**: Word, PDF, HTML, web pages, e-mail, CSV, JSON, Jupyter Notebooks, and images open as Markdown, and Save As also writes PNG, Word, CSV, JSON, Jupyter Notebook, a ZIP for sharing, and more.
 - **Syntax help at hand**: F1 lists the Markdown syntax and inserts examples into the editor.
 - **No trouble with text encodings**: besides UTF-8, older files in Shift_JIS, EUC-JP, and more are detected and opened, with a notice when the encoding was guessed or some characters could not be read. You can also choose the encoding to save in.
@@ -165,6 +165,7 @@ On pull requests, GitHub Actions checks that the three match (it reads the line 
   - The copy is kept where automatic backup keeps its copies. For a document without changes, only its file location is kept. With automatic backup turned off in Settings, no copy is kept and the button does not show.
 - **Ctrl+S**: save.
 - **Ctrl+Shift+S**: save as.
+- **Print / Ctrl+P**: print the preview alone, on a white page with the same paper and page numbers as the PDF. Edge's print screen lets you choose the printer, copies, pages, and orientation; closing it brings the screen back as it was. Whether you use the button or the key (which can be changed in Keys), the editor and the buttons are not printed.
 - **PDF**: export the rendered preview as a PDF.
 - **PNG / Ctrl+Shift+G**: the preview as pictures (PNG) in the day palette; a long document is split into name-1.png, name-2.png, and so on.
 - **Word / Ctrl+Shift+D**: export a Word document (.docx). Headings, paragraphs, lists, quotes, code, tables, links, and images use Word's own styles, so Word's navigation pane and table of contents work. Diagrams and math go in as pictures from the preview (not editable in Word).
@@ -241,6 +242,7 @@ On pull requests, GitHub Actions checks that the three match (it reads the line 
 | Settings | Ctrl+Shift+O | Read aloud / pause, Stop (when read-aloud is on) | Ctrl+Shift+Y / Ctrl+Shift+U |
 | Preview in its own window / return | Ctrl+Shift+3 | Save as HTML | Ctrl+Shift+M |
 | Open URL | Ctrl+Shift+K | Save as PNG / Save as Word | Ctrl+Shift+G / Ctrl+Shift+D |
+| Print | Ctrl+P | | |
 
 `Esc` always stops reading aloud, restores the layout, or leaves full screen. Each button's tooltip and the information given to screen readers (`aria-keyshortcuts`) show the current key.
 

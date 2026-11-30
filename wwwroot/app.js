@@ -89,6 +89,7 @@
       restoreDiscarded: "前の文書に戻す",
       restoreDiscardedTitle: (name) => `前の文書「${name}」に戻します。保存しなかった変更があったときは、閉じたときの状態に戻します`,
       saveAs: "名前を付けて保存",
+      print: "印刷",
       languageToggle: "Language", languageLabel: "表示言語",
       editorHeading: "Markdown を編集", editorLabel: "Markdown テキスト",
       previewHeading: "プレビュー", previewLabel: "Markdown の表示結果",
@@ -366,7 +367,7 @@
       shortcutTurnedOn: "キーボードショートカットを使います。", shortcutTurnedOff: "キーボードショートカットを使いません（Esc とダイアログ内の操作は使えます）。",
       shortcutResetDone: "すべてのキーを初期設定に戻しました。",
       shortcutNames: {
-        open: "開く", restoreDiscarded: "前の文書に戻す", save: "保存", saveAs: "名前を付けて保存", pdf: "PDFに保存", paper: "用紙の切り替え",
+        open: "開く", restoreDiscarded: "前の文書に戻す", save: "保存", saveAs: "名前を付けて保存", print: "印刷", pdf: "PDFに保存", paper: "用紙の切り替え",
         theme: "表示テーマの切り替え", language: "表示言語の切り替え", encoding: "文字コード",
         toc: "目次を入れる・新しくする", findReplace: "検索・置換", findNext: "次を検索", findPrev: "前を検索", replaceAll: "すべて置換",
         help: "Markdown の書き方", shortcuts: "キー操作の一覧", fullscreenEditor: "編集画面をウィンドウ全体に表示",
@@ -458,6 +459,7 @@
       restoreDiscarded: "返回上一个文档",
       restoreDiscardedTitle: (name) => `返回上一个文档“${name}”。如果有未保存的更改，会恢复到关闭时的状态`,
       saveAs: "另存为",
+      print: "打印",
       languageToggle: "Language", languageLabel: "显示语言",
       editorHeading: "编辑 Markdown", editorLabel: "Markdown 文本",
       previewHeading: "预览", previewLabel: "Markdown 的显示效果",
@@ -735,7 +737,7 @@
       shortcutTurnedOn: "已启用键盘快捷键。", shortcutTurnedOff: "已停用键盘快捷键（Esc 和对话框中的操作仍可使用）。",
       shortcutResetDone: "已将所有按键恢复为默认。",
       shortcutNames: {
-        open: "打开", restoreDiscarded: "返回上一个文档", save: "保存", saveAs: "另存为", pdf: "保存为 PDF", paper: "切换纸张",
+        open: "打开", restoreDiscarded: "返回上一个文档", save: "保存", saveAs: "另存为", print: "打印", pdf: "保存为 PDF", paper: "切换纸张",
         theme: "切换显示主题", language: "切换显示语言", encoding: "编码",
         toc: "插入或更新目录", findReplace: "查找和替换", findNext: "查找下一个", findPrev: "查找上一个", replaceAll: "全部替换",
         help: "Markdown 写法", shortcuts: "按键操作一览", fullscreenEditor: "编辑区填满窗口",
@@ -827,6 +829,7 @@
       restoreDiscarded: "Back to previous document",
       restoreDiscardedTitle: (name) => `Goes back to the previous document, ${name}. Changes it had that were not saved come back as they were`,
       saveAs: "Save As",
+      print: "Print",
       languageToggle: "Language", languageLabel: "Display language",
       editorHeading: "Edit Markdown", editorLabel: "Markdown text",
       previewHeading: "Preview", previewLabel: "Rendered Markdown",
@@ -1104,7 +1107,7 @@
       shortcutTurnedOn: "Keyboard shortcuts are on.", shortcutTurnedOff: "Keyboard shortcuts are off (Esc and keys inside dialogs still work).",
       shortcutResetDone: "All keys are back to their defaults.",
       shortcutNames: {
-        open: "Open", restoreDiscarded: "Back to previous document", save: "Save", saveAs: "Save As", pdf: "Save as PDF", paper: "Switch paper size",
+        open: "Open", restoreDiscarded: "Back to previous document", save: "Save", saveAs: "Save As", print: "Print", pdf: "Save as PDF", paper: "Switch paper size",
         theme: "Switch theme", language: "Switch language", encoding: "Text encoding",
         toc: "Insert or update the table of contents", findReplace: "Find/Replace", findNext: "Find next", findPrev: "Find previous", replaceAll: "Replace all",
         help: "Markdown syntax", shortcuts: "Keyboard shortcuts", fullscreenEditor: "Fill window with editor",
@@ -1960,6 +1963,50 @@
     post({ type: "exportPdf" });
   };
   const exportHtml = () => post({ type: "exportHtml", embedSource: Boolean(displaySettings.htmlSource) });
+  document.getElementById("print-button").addEventListener("click", () => post({ type: "print" }));
+
+  // Printing: the host draws the preview for paper, then asks for Edge's print screen. Only
+  // the preview is printed (Identity 4-3 (5): on white), with the paper size and page numbers
+  // of the PDF settings. When the print screen closes, the host draws the screen again.
+  const printPageStyle = document.createElement("style");
+  let printTitle = null;
+  let hostPrinting = false;
+  const endPrint = () => {
+    document.body.classList.remove("printing-preview");
+    printPageStyle.remove();
+    if (printTitle !== null) document.title = printTitle;
+    printTitle = null;
+    if (hostPrinting) {
+      hostPrinting = false;
+      post({ type: "printClosed" });
+    }
+  };
+  const startPrint = (message) => {
+    hostPrinting = true;
+    printTitle = document.title;
+    if (message.title) document.title = message.title;
+    // Edge adds its own header and footer (date, title, address) in any margin the page leaves
+    // empty, so the page fills the top and bottom margins itself: the page number, or nothing.
+    const pageNumber = message.pageNumbers ? 'counter(page) " / " counter(pages)' : '""';
+    printPageStyle.textContent = `@page {
+      size: ${message.paper === "letter" ? "letter" : "A4"};
+      margin: 15mm;
+      @top-center { content: ""; }
+      @bottom-center { content: ${pageNumber}; font: 9pt "BIZ UDPGothic", "Yu Gothic UI", "Microsoft YaHei UI", sans-serif; color: #4A4A4A; }
+    }`;
+    document.head.append(printPageStyle);
+    document.body.classList.add("printing-preview");
+    // The page waits in window.print() until the print screen closes.
+    try {
+      window.print();
+    } finally {
+      endPrint();
+    }
+  };
+  // Printing that the host did not start (such as from the browser itself) still prints the
+  // preview alone, never the buttons and the editor.
+  window.addEventListener("beforeprint", () => document.body.classList.add("printing-preview"));
+  window.addEventListener("afterprint", () => endPrint());
 
   // PNG and Word output: the preview alone at a fixed width in the day
   // palette, so the host can capture it (and each diagram or formula) as pictures.
@@ -4120,6 +4167,7 @@
     { id: "openUrl", keys: "Ctrl+Shift+K", button: "url-button", run: () => openUrlDialog() },
     { id: "save", keys: "Ctrl+S", button: "save-button", run: () => post({ type: "save" }) },
     { id: "saveAs", keys: "Ctrl+Shift+S", button: "save-as-button", run: () => saveAs() },
+    { id: "print", keys: "Ctrl+P", button: "print-button", run: () => post({ type: "print" }) },
     // These save straight to one format (the same formats are in Save As).
     { id: "pdf", keys: "Ctrl+Shift+P", run: () => exportPdf() },
     { id: "html", keys: "Ctrl+Shift+M", run: () => exportHtml() },
@@ -4464,6 +4512,16 @@
     renderShortcutRows();
     applyShortcutHints();
   });
+
+  // Ctrl+P never opens the browser's own print of the whole screen (buttons and editor
+  // included): it prints through "print" when that is its shortcut, and does nothing otherwise
+  // (shortcuts turned off, Ctrl+P given to nothing, or a dialog open).
+  document.addEventListener("keydown", (event) => {
+    if (!event.ctrlKey || event.altKey || event.code !== "KeyP") return;
+    const keys = shortcutFromEvent(event);
+    const mapped = shortcutSettings.enabled && shortcutDefinitions.some((item) => shortcutKeys(item) === keys);
+    if (!mapped || document.querySelector("dialog[open]")) event.preventDefault();
+  }, true);
 
   // Ctrl + 0 goes back to the app's default zoom (90%) instead of the browser's 100%.
   document.addEventListener("keydown", (event) => {
@@ -6321,6 +6379,8 @@
       renderPreview(message.html, message.forPrint, message.lines).finally(() => {
         if (message.notifyRendered) post({ type: "previewRendered", requestId: message.requestId });
       });
+    } else if (message.type === "print") {
+      startPrint(message);
     } else if (message.type === "pdfExportStatus") {
       saveState.textContent = message.message || statusText();
     }

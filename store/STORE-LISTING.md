@@ -22,7 +22,7 @@ Open PDF and Word files as Markdown, reproduce Markdown from AI chats as best it
 
 **Description:**
 
-Turn PDFs, Word files, e-mails, and web pages into clean Markdown, and back into PDF or Word, offline on Windows. Open a file and its text, headings, lists, and pictures come back as Markdown you can read and fix right away, beside a live preview. There is nothing else to set up: no Python, no command line, no account. Your documents stay on your PC, with no ads.
+Turn PDFs, Word files, e-mails, and web pages into clean Markdown, and back into PDF or Word, offline on Windows. Open a file and its text, headings, lists, and pictures come back as Markdown you can read and fix right away, beside a live preview. Copy text, part of a web page, or a picture in another app, press the key you chose in Settings, such as Ctrl+Alt+F, and mdEditor opens it as a new document. There is nothing else to set up: no Python, no command line, no account. Your documents stay on your PC, with no ads.
 
 Open as Markdown
 - PDF: the text comes back in reading order, wrapped lines join into paragraphs, and headings (from text size and numbering), lists, the table of contents, and pictures come back. Ruled tables and code come back too. Diagrams, charts, and math are redrawn as pictures from their lines and labels; column layout and tables without cell borders do not come back (their text remains), and no text can be taken from a PDF that is only scanned images.
@@ -30,6 +30,10 @@ Open as Markdown
 - Also HTML, web pages, e-mail (.eml), CSV, TSV, JSON, XML, Jupyter Notebooks, and images. The original file is never changed, and it can be shown beside the preview to compare.
 - If part of a file cannot be converted, that part comes in as plain text and the rest still opens; the notice says which.
 - Check and fix the result before you share it or paste it into an AI chat.
+
+Copy, press one key, and it opens
+- Choose a key in Settings: Ctrl+Alt plus a letter or number key, such as Ctrl+Alt+F. Then copy text, an answer from an AI chat, part of a web page or Word document, a picture, or a file in another app, and press the key: mdEditor starts and puts it in a new document. You don't need to open the app and paste first.
+- Formatted text from web pages and Word becomes Markdown. If you copy a single file that mdEditor can open, such as a PDF, mdEditor opens that file.
 
 Markdown from AI chats, reproduced as closely as possible
 - Open or paste an answer from an AI chat and mdEditor reproduces it as closely as it can. Math written `\(…\)` and `\[…\]`, `$$…$$` inside a line, and math followed straight by Japanese or Chinese text show as math. Not every way of writing can be fixed, so check the result.
@@ -40,7 +44,7 @@ Markdown from AI chats, reproduced as closely as possible
 Save as PDF and Word
 - One click saves a PDF that looks like the preview: diagrams, math, tables, 3D models, maps, and colored code included, on A4 or Letter (Auto follows your region). Pages are numbered, and the PDF is tagged so screen readers can follow its headings, lists, and tables.
 - Save As also writes Word, HTML, PNG, CSV, TSV, JSON, Jupyter Notebook, and plain text, and a ZIP for sharing that holds the document and its name_files folder.
-- Printing and PDF always use a white page, even in dark mode.
+- Print (Ctrl+P) prints the preview alone, with the same paper and page numbers as the PDF. Printing and PDF always use a white page, even in dark mode.
 
 Write and see
 - Type on the left and the preview on the right updates at once. Both sides scroll together.
@@ -51,7 +55,7 @@ Write and see
 - Code is colored for about 40 languages, and Contents builds a table of contents from your headings.
 - Reads Markdown the way GitHub does: alerts, front matter, math blocks, emoji short names, collapsible sections, and more. Videos in a document play too.
 - Put the preview in its own window on a second display, or expand it to fill the window and read without the editor.
-- Drop or paste pictures into the editor; they are saved beside your document. Copy text, a picture, or a file in any app, press your key, and it opens as a new document.
+- Drop or paste pictures into the editor; they are saved beside your document.
 - New to Markdown? Open a built-in sample from the Menu, or press F1 and insert examples with one click.
 
 Your work stays safe
@@ -70,21 +74,15 @@ Made for everyone
 Available in Japanese, English, and Simplified Chinese. Made by 5garashi.com Design Office. Open About from the Menu in the app for the company, support, and privacy policy links.
 
 **What's new in this version:**
-- Convert for GitHub applies the fix rules first, then rewrites the result for GitHub. You choose the rules to apply with check boxes.
-- Contents now keeps math in headings and shows it as math. Heading IDs include the math, as on GitHub.
-- An Auto fix button above the editor: Convert for GitHub rewrites math and other writing that GitHub shows differently, after showing the count of each kind; Apply the fix rules runs the fix rules on the whole document.
-- GitHub view in the preview shows the document as GitHub reads it. It asks every time before sending the text to GitHub.
-- `\[ … \]` that AI chats write on lines of their own becomes `$$` math when the document opens; a button puts it back.
-- Fix rules also run on a document made from the clipboard with the New from clipboard key and on a file dropped on the editor. Running them at every paste can be turned on in Settings.
-- In Settings, you can hide the Adjust image, Syntax, Auto fix, and GitHub view buttons. Initials such as "V. B." in a reference list are no longer read as a list.
-- A single Menu at the right end of the header now holds Settings, Keys, Samples, and About.
-- SVG drawings written in Markdown are shown and included in PDF, PNG, HTML, and Word exports. Math written as text inside HTML shows as math.
-- When part of a PDF, Word file, HTML file, or Jupyter Notebook cannot be converted, the rest still opens. PDF items numbered like "4)" and text drawn twice to look bold are now read correctly.
+- Print: the Print button on the toolbar or Ctrl+P prints the preview alone, on a white page with the paper size and page numbers chosen for PDFs. You choose the printer, copies, and pages on Edge's print screen. Until now, Ctrl+P printed the whole screen, buttons and editor included.
+- Save dialogs select the file name without its extension, so typing a new name keeps the extension.
+- When you open a PDF, Word document, or similar file, the links to its images now keep the opened file's name as it is. Until now, Japanese and Chinese names were written as codes such as "%E5%BB%BA…", which made them hard to read.
 
 **Features (bullets):**
 - Open PDF and Word files as Markdown, offline
 - Headings, lists, tables, code, and pictures come back from PDFs
-- Save as PDF in one click, looking as the preview does
+- Copy something, press the key you set in Settings (such as Ctrl+Alt+F), and it opens as a new document
+- Save as PDF in one click, or print, looking as the preview does
 - Save as Word, HTML, PNG, CSV, JSON, text, or a ZIP
 - Live preview beside your text, scrolling together
 - Markdown from AI chats reproduced as closely as possible
@@ -97,7 +95,6 @@ Available in Japanese, English, and Simplified Chinese. Made by 5garashi.com Des
 - GitHub-style alerts and sections, and Convert for GitHub
 - Also opens HTML, e-mail, CSV, JSON, Jupyter Notebooks, and images
 - Drop or paste pictures straight into your document
-- Copy anything, press a key, and it opens as a new document
 - Safe saving and automatic crash recovery
 - Opens Shift_JIS, EUC-JP, and UTF-8 files correctly
 - No ads, no tracking, no account; web content loads only when you allow it
@@ -144,7 +141,7 @@ PDF や Word を Markdown として開いて直し、PDF や Word で渡せま�
 
 **説明:**
 
-PDF・Word・メール・Web ページを、PC の中だけで Markdown にできます。直したら、PDF や Word で渡せます。ファイルを開くと、文字・見出し・箇条書き・画像が Markdown になり、横のプレビューで確かめながら、その場で直せます。Python もコマンドもアカウントも要りません。文書は PC の外に出ず、広告もありません。
+PDF・Word・メール・Web ページを、PC の中だけで Markdown にできます。直したら、PDF や Word で渡せます。ファイルを開くと、文字・見出し・箇条書き・画像が Markdown になり、横のプレビューで確かめながら、その場で直せます。ほかのアプリでテキスト・Web ページの一部・画像をコピーして、「設定」で選んだキー（Ctrl+Alt+F など）を押せば、新しい文書として開きます。Python もコマンドもアカウントも要りません。文書は PC の外に出ず、広告もありません。
 
 Markdown として開く
 - PDF: 文字を読む順に取り出し、折り返した行を段落にまとめます。見出し（文字の大きさと番号から推測）・箇条書き・目次・画像も戻ります。罫線のある表とコードも戻ります。図と数式は線と文字から画像に描き直し、段組みの配置・罫線のない表は戻りません（文字は残ります）。スキャンした画像だけの PDF からは、文字を取り出せません。
@@ -152,6 +149,10 @@ Markdown として開く
 - HTML・Web ページ・メール（.eml）・CSV・TSV・JSON・XML・Jupyter Notebook・画像も開けます。元のファイルは書き換えず、プレビューの横に元のファイルを並べて見比べられます。
 - 一部を変換できないときは、その部分を書式のない文字で入れて残りを開き、お知らせ欄で伝えます。
 - 取り込んだ結果は、人に渡す前や AI のチャットに貼る前に、確かめて直せます。
+
+コピーして、キーを 1 つ押すだけで開く
+- 「設定」で、起動するキー（Ctrl+Alt と英字・数字。たとえば Ctrl+Alt+F）を選びます。ほかのアプリでテキスト・AI のチャットの回答・Web ページや Word の一部・画像・ファイルをコピーしてそのキーを押すと、mdEditor が起動し、新しい文書に入れます。アプリを開いてから貼り付ける手間は要りません。
+- Web ページや Word からコピーした書式付きの内容は、Markdown にします。PDF など mdEditor で開けるファイルを 1 つコピーしたときは、そのファイルを開きます。
 
 AI のチャットの Markdown を、できる範囲で再現
 - AI のチャットの回答を開くか貼り付けると、できる範囲で再現します。`\(…\)`・`\[…\]` で書いた数式、行の中の `$$…$$`、すぐ後に日本語が続く数式も、数式になります。すべての書き方を直せるわけではないので、結果を確かめてください。
@@ -162,7 +163,7 @@ AI のチャットの Markdown を、できる範囲で再現
 PDF や Word で保存する
 - プレビューと同じ見た目の PDF を、ワンクリックで保存します。図・数式・表・3D モデル・地図・色分けしたコードも入ります。用紙は A4 と Letter から選べます（「自動」は地域の設定に合わせます）。ページ番号が入り、画面読み上げで見出し・箇条書き・表をたどれるタグ付きの PDF になります。
 - 「名前を付けて保存」で、Word・HTML・PNG・CSV・TSV・JSON・Jupyter Notebook・テキストにも保存できます。文書と「名前_files」フォルダーをまとめた配布用 ZIP も作れます。
-- ダークモードでも、印刷と PDF は白地です。
+- 「印刷」（Ctrl+P）で、プレビューだけを、PDF と同じ用紙とページ番号で印刷します。ダークモードでも、印刷と PDF は白地です。
 
 書く・見る
 - 左に書くと、右のプレビューにすぐ反映されます。両側のスクロールは連動します。
@@ -173,7 +174,7 @@ PDF や Word で保存する
 - 約 40 の言語のコードを色分けし、「目次」ボタンで見出しから目次を作れます。
 - GitHub と同じ書き方に対応します（注意書き、フロントマター、数式のコードブロック、絵文字の短縮名、折りたたみなど）。文書の中の動画も再生できます。
 - プレビューだけを別のウィンドウにして 2 台目のディスプレイに表示したり、ウィンドウいっぱいに広げて編集欄なしで読んだりできます。
-- 画像は、編集欄にドロップするか貼り付けるだけで、文書の横に保存して入れます。ほかのアプリでテキスト・画像・ファイルをコピーしてから設定したキーを押すと、新しい文書として開きます。
+- 画像は、編集欄にドロップするか貼り付けるだけで、文書の横に保存して入れます。
 - Markdown が初めてでも、「メニュー」の内蔵のサンプルや F1 の書き方一覧から、ワンクリックで例を入れられます。
 
 書いたものを守る
@@ -192,21 +193,15 @@ PDF や Word で保存する
 日本語・英語・簡体字中国語に対応します。5garashi.com Design Office が作りました。会社紹介・サポート・プライバシーポリシーは、アプリの「メニュー」の「このアプリについて」から開けます。
 
 **このバージョンの新機能:**
-- 「GitHub 変換」が、先に自動修正のルールを当ててから GitHub 向けに書き換えます。当てるルールは、チェックで選べます。
-- 「目次」が、見出しの数式を残し、数式として表示します。見出しの id にも、GitHub と同じく数式が入ります。
-- 編集欄に「自動修正」ボタン: 「GitHub 変換」は、GitHub では違って表示される数式などの書き方を、書き方ごとの数を示してから書き換えます。「自動修正のルールを当てる」は、文書全体に自動修正のルールを当てます。
-- プレビューの「GitHub 表示」で、GitHub が読んだとおりの表示を確かめられます。GitHub に送る前に毎回確かめます。
-- AI のチャットが別の行に書く `\[ … \]` を、開いたときに `$$` の数式にします。ボタンで元に戻せます。
-- キーでクリップボードから作った文書と、編集欄に落としたファイルにも、自動修正のルールを当てます。貼り付けるたびに当てることも、「設定」で選べます。
-- 「設定」で「画像の調整」「書き方」「自動修正」「GitHub 表示」のボタンを隠せます。参考文献の「V. B.」のような頭文字を、リストとして読まなくなりました。
-- 「設定」「キー操作」「サンプル」「このアプリについて」を、ヘッダーの右端の「メニュー」にまとめました。
-- Markdown の中に書いた SVG の図を表示し、PDF・PNG・HTML・Word にも入れます。HTML の中に文字で書いた数式も、数式として表示します。
-- PDF・Word・HTML・Jupyter Notebook の一部を変換できないときも、残りは開きます。PDF の「4)」のような番号の項目と、太く見せるために重ねて描いた文字を正しく読みます。
+- 印刷: ツールバーの「印刷」か Ctrl+P で、プレビューだけを、PDF と同じ用紙とページ番号の白地で印刷します。プリンター・部数・ページは、Edge の印刷画面で選べます。これまでの Ctrl+P は、ボタンや編集欄を含む画面をそのまま印刷していました。
+- 保存のダイアログで、ファイル名の拡張子より前を選ぶようにしました。名前を打つと、拡張子は残ります。
+- PDF や Word などを開いたとき、画像へのリンクに、開いたファイルの名前をそのまま書くようにしました。これまでは、日本語や中国語の名前が「%E5%BB%BA…」のような符号で書かれ、読みにくくなっていました。
 
 **製品の機能（箇条書き）:**
 - PDF や Word を Markdown として開ける。PC の中だけで変換
 - PDF から見出し・箇条書き・表・コード・画像を取り出す
-- ワンクリックで PDF に保存。プレビューと同じ見た目のまま
+- コピーして、設定したキー（Ctrl+Alt+F など）を押すと、新しい文書として開く
+- ワンクリックで PDF に保存、または印刷。プレビューと同じ見た目のまま
 - Word・HTML・PNG・CSV・JSON・テキスト・ZIP にも保存
 - 書きながら横で仕上がりを確認。スクロールも連動
 - AI のチャットの Markdown も、できる範囲で再現
@@ -219,7 +214,6 @@ PDF や Word で保存する
 - GitHub と同じ注意書き・折りたたみ。GitHub 用に書き換え
 - HTML・メール・CSV・JSON・Jupyter Notebook・画像も開ける
 - 画像はドロップや貼り付けで、そのまま文書に
-- コピーしてキーを押すと、新しい文書として開く
 - 安全な保存と、異常終了からの自動復元
 - Shift_JIS・EUC-JP・UTF-8 のファイルを正しく開ける
 - 広告なし、計測なし、アカウント不要。ネット上の内容は許可したときだけ
@@ -248,7 +242,7 @@ PDF や Word で保存する
 
 **说明：**
 
-在 Windows 上离线把 PDF、Word、电子邮件和网页变成整洁的 Markdown，改好后再保存为 PDF 或 Word。打开文件后，文字、标题、列表和图片会变成 Markdown，可以一边看旁边的预览一边当场修改。不需要 Python、命令行或账户。文档留在你的电脑中，没有广告。
+在 Windows 上离线把 PDF、Word、电子邮件和网页变成整洁的 Markdown，改好后再保存为 PDF 或 Word。打开文件后，文字、标题、列表和图片会变成 Markdown，可以一边看旁边的预览一边当场修改。在其他应用中复制文本、网页的一部分或图片，再按在“设置”中选择的快捷键（例如 Ctrl+Alt+F），即可作为新文档打开。不需要 Python、命令行或账户。文档留在你的电脑中，没有广告。
 
 作为 Markdown 打开
 - PDF：按阅读顺序提取文字，把折行合并为段落，标题（根据文字大小和编号推测）、列表、目录和图片也会提取。有边框的表格和代码也会提取。图表和公式会根据线条和文字重新绘制为图片，分栏排版和没有边框的表格不会恢复（文字会保留）。扫描得到的纯图像 PDF 无法提取文字。
@@ -256,6 +250,10 @@ PDF や Word で保存する
 - 也可以打开 HTML、网页、电子邮件（.eml）、CSV、TSV、JSON、XML、Jupyter Notebook 和图像。原文件不会被改写，还可以把原文件显示在预览旁边进行对照。
 - 文件的一部分无法转换时，该部分会以纯文本放入，其余部分仍会打开，并在通知栏中说明。
 - 在分享给别人或粘贴到 AI 聊天之前，可以先检查并修改提取的结果。
+
+复制后按一个键即可打开
+- 在“设置”中选择用于启动的快捷键（Ctrl+Alt 加字母或数字，例如 Ctrl+Alt+F）。在其他应用中复制文本、AI 聊天的回答、网页或 Word 的一部分、图片或文件后按该键，mdEditor 会启动并把内容放入新文档。无需先打开应用再粘贴。
+- 从网页或 Word 复制的带格式的内容会转换为 Markdown。只复制了一个 mdEditor 能打开的文件（例如 PDF）时，会直接打开该文件。
 
 尽量还原 AI 聊天的 Markdown
 - 打开或粘贴 AI 聊天的回答，会尽量还原显示。`\(…\)`、`\[…\]` 写法的公式、行内的 `$$…$$`，以及后面紧跟中文或日文的公式，都会显示为公式。并非所有写法都能修正，请检查结果。
@@ -266,7 +264,7 @@ PDF や Word で保存する
 保存为 PDF 和 Word
 - 一键保存与预览外观完全相同的 PDF，包括图表、公式、表格、3D 模型、地图和着色的代码。纸张可选 A4 或 Letter（“自动”跟随地区设置）。页面带有页码，PDF 带有标签，屏幕阅读器可以按标题、列表和表格浏览。
 - “另存为”还可以保存为 Word、HTML、PNG、CSV、TSV、JSON、Jupyter Notebook 和纯文本，以及包含文档和“名称_files”文件夹的用于分发的 ZIP。
-- 即使在深色模式下，打印和 PDF 也始终使用白色页面。
+- 通过“打印”（Ctrl+P）只打印预览，纸张和页码与 PDF 相同。即使在深色模式下，打印和 PDF 也始终使用白色页面。
 
 写作和查看
 - 在左边输入，右边的预览立即更新。两边同步滚动。
@@ -277,7 +275,7 @@ PDF や Word で保存する
 - 约 40 种语言的代码会着色显示，“目录”可以根据标题生成目录。
 - 支持与 GitHub 相同的写法：提示框、前置元数据、公式代码块、表情符号短名称、折叠等。文档中的视频也可以播放。
 - 可以把预览放到单独的窗口中显示在第二个显示器上，也可以把预览扩展到填满窗口，不显示编辑区即可阅读。
-- 把图片拖放或粘贴到编辑区，图片会保存在文档旁边。在任意应用中复制文本、图片或文件后，按你设置的按键，即可作为新文档打开。
+- 把图片拖放或粘贴到编辑区，图片会保存在文档旁边。
 - 刚接触 Markdown？从“菜单”打开内置的示例，或按 F1 一键插入示例。
 
 保护你的工作
@@ -296,21 +294,15 @@ PDF や Word で保存する
 支持日语、英语和简体中文。由 5garashi.com Design Office 制作。可以从应用“菜单”中的“关于此应用”打开公司介绍、支持和隐私政策的链接。
 
 **此版本的新功能：**
-- “GitHub 转换”会先应用自动修正规则，再改写为 GitHub 的写法。要应用的规则可以通过勾选来选择。
-- “目录”会保留标题中的公式，并以公式形式显示。标题的 ID 也会像 GitHub 一样包含公式。
-- 编辑区上方新增“自动修正”按钮：“GitHub 转换”会先按写法分类列出数量，再把在 GitHub 上显示效果不同的公式等写法改写为 GitHub 的写法；“应用自动修正规则”会对整个文档应用自动修正规则。
-- 在预览中点击“GitHub 显示”，可以查看 GitHub 实际读取后的显示效果。每次发送到 GitHub 之前都会确认。
-- AI 聊天中单独成行的 `\[ … \]` 会在打开时转换为 `$$` 公式，可用按钮恢复原样。
-- 用快捷键从剪贴板新建的文档，以及拖放到编辑区的文件，也会应用自动修正规则。也可以在“设置”中选择每次粘贴时都应用。
-- 可以在“设置”中隐藏“调整图像”“写法”“自动修正”和“GitHub 显示”按钮。参考文献中“V. B.”这样的姓名首字母不再被识别为列表。
-- “设置”“按键操作”“示例”“关于此应用”集中到顶部栏右端的“菜单”中。
-- 支持显示 Markdown 中编写的 SVG 图，并会包含在导出的 PDF、PNG、HTML 和 Word 中。HTML 中以文本形式写的公式也会显示为公式。
-- PDF、Word、HTML 或 Jupyter Notebook 的一部分无法转换时，其余部分仍会打开。能正确读取 PDF 中“4)”这样编号的项目，以及为显示粗体而重叠绘制的文字。
+- 打印：点击工具栏上的“打印”或按 Ctrl+P，只打印预览，使用与 PDF 相同的纸张和页码，并以白色页面打印。可以在 Edge 的打印界面中选择打印机、份数和页面。以前按 Ctrl+P 会把包括按钮和编辑区在内的整个界面原样打印出来。
+- 保存对话框现在只选中文件名中扩展名之前的部分，输入新名称时会保留扩展名。
+- 打开 PDF、Word 等文件时，指向图片的链接现在会直接使用所打开文件的名称。以前，日文或中文名称会被写成“%E5%BB%BA…”这样的编码，难以阅读。
 
 **产品功能（要点）:**
 - 把 PDF 和 Word 作为 Markdown 打开，在电脑中转换
 - 从 PDF 提取标题、列表、表格、代码和图片
-- 一键保存为 PDF，外观与预览完全相同
+- 复制后按在“设置”中指定的快捷键（如 Ctrl+Alt+F），即可作为新文档打开
+- 一键保存为 PDF 或打印，外观与预览一致
 - 也可保存为 Word、HTML、PNG、CSV、JSON、文本或 ZIP
 - 边写边在旁边查看效果，滚动同步
 - 尽量还原 AI 聊天的 Markdown
@@ -323,7 +315,6 @@ PDF や Word で保存する
 - 与 GitHub 相同的提示框和折叠，并可用“GitHub 转换”改写
 - 也可打开 HTML、电子邮件、CSV、JSON、Jupyter Notebook 和图像
 - 图片拖放或粘贴即可放入文档
-- 复制后按一个键，即可作为新文档打开
 - 安全保存，异常退出后自动恢复
 - 正确打开 UTF-8、GBK、Shift_JIS 和 EUC-JP 文件
 - 没有广告、没有跟踪、不需要账户；网络内容只在允许时加载
@@ -348,7 +339,7 @@ PDF や Word で保存する
 - Reserve the name in Partner Center and confirm it is available. Use the same spelling ("5garashi.com Design Office") in the Store, the app, and the website.
 - Replace the privacy or support links if the final URLs differ. The company URL in the app is `https://www.5garashi.com/`.
 - "Worldwide" distribution and "all languages" are different settings. The app supports Japanese, English, and Simplified Chinese (1.0.15) only. Since 1.0.15 the package declares ja-JP, en-US, and zh-CN, so Partner Center expects a listing in each of the three languages; the zh-CN text and its screenshots are above. The Chinese text has not been reviewed by a native speaker.
-- The screenshots are in `docs/images/` (1366 x 768 window, 90% zoom), in Japanese (`.ja`), English (`.en`), and Simplified Chinese (`.zh-CN`). All were retaken with 1.0.23 on 2026-11-10 (the Auto fix button above the editor and GitHub view above the preview; since 1.0.22 Settings, Keys, Samples, and About are in the header Menu and the preview window shows the file name) with the scratch kit take-shots.ps1, make_pdfs.py, take-import18.ps1, compose_pdf.py, and compose_import.py; 1-main shows the 3D model of samples/diagram-test (21-1). `10-pdf-open` (listed first to lead with PDF import) puts page 1 of a short report PDF beside the window that opened it as Markdown; the report was written for the screenshot and saved as PDF by mdEditor, with numbered lists. `9-pdf` (listed second) puts the window beside the first page of the PDF it saved, with its page number. `11-ai-chat` (listed third) opens an AI-chat-style answer written for the screenshot (extra\7-ai-chat.* in the kit); the default fix rules fix its bold and offer to rewrite its `\(…\)` math, so the notice shows both. `7-ai-chat` is saved as `11-ai-chat`, and `7-3d-model` is no longer listed (1-main shows the same model) but stays in the READMEs. The window shots are 1352 x 761 (the visible frame of a 1366 x 768 window) and `5-save-as` is a crop, so upload the copies in `artifacts/store-shots/` instead: each sits on the 1366 x 768 ground of 3, 9, and 10 (5-save-as at 1.5 times). Upload the screenshots in the listed order; ten is the Store maximum. Retake them when the screen changes.
+- The screenshots are in `docs/images/` (1366 x 768 window, 90% zoom), in Japanese (`.ja`), English (`.en`), and Simplified Chinese (`.zh-CN`). All except `5-save-as` were retaken with 1.0.26 on 2026-11-30 (the Print button on the toolbar), with the kit in the git-ignored `local/storeshots/` (make_docs.py writes the documents in each language, run.cmd takes the shots through appAutoTester, place.py copies them here; see its README). Each language uses its own documents: an inspection report with a chart for 2, 3, 4, 9, and 10, a weekly report for 6, a venue map for 8, and an AI-chat answer for 11; 1-main shows the 3D model of samples/diagram-test (21-1). `10-pdf-open` (listed first to lead with PDF import) puts page 1 of the report PDF beside the window that opened it as Markdown; `9-pdf` (listed second) puts the window beside page 1 of the PDF it saved, with its page number. `11-ai-chat` (listed third) shows the default fix rules fixing bold and offering to rewrite `\(…\)` math. `7-3d-model` is not in the Store list (1-main shows the same model) but stays in the READMEs. `5-save-as` (the Save as type list, no toolbar) was kept from 1.0.23. The window shots are 1352 x 761 (the visible frame of a 1366 x 768 window) and `5-save-as` is a crop, so upload the copies in `artifacts/store-shots/` instead: each sits on the 1366 x 768 ground of 3, 9, and 10 (5-save-as at 1.5 times). Upload the screenshots in the listed order; ten is the Store maximum. Retake them when the screen changes.
 - The map screenshot (`8-map`, listed tenth) shows OpenStreetMap map tiles. Keep the credit "© OpenStreetMap contributors" visible; do not crop it out.
   地図のスクリーンショット（`8-map`、一覧の 10 番目）には OpenStreetMap の地図が写っています。右下の「© OpenStreetMap contributors」を切り取らないでください。
 - Partner Center limits: What's new 1,500 characters, each feature 200 characters (up to 20), each screenshot caption 200 characters (up to 10 screenshots).

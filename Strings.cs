@@ -227,6 +227,10 @@ internal static partial class Strings
             "This document contains characters that cannot be saved in {0}. Save it as UTF-8?",
         ["図や数式の描画が15秒以内に終わりませんでした。このままPDFに書き出しますか？"] =
             "Diagrams and math did not finish drawing within 15 seconds. Export the PDF anyway?",
+        ["図や数式の描画が15秒以内に終わりませんでした。このまま印刷しますか？"] =
+            "Diagrams and math did not finish drawing within 15 seconds. Print anyway?",
+        ["印刷"] = "Print",
+        ["印刷を開始できません。少し待ってから、もう一度お試しください"] = "Printing cannot start. Wait a moment, then try again",
         ["予期しないエラーが発生しました。作業中の文書を保存してから、mdEditor を再起動してください。"] =
             "An unexpected error occurred. Save your document, then restart mdEditor.",
         ["前回、保存されないまま終了した文書があります。\n\n文書: {0}\n最後のバックアップ: {1}\n\n復元しますか？\n「いいえ」を選ぶとバックアップを削除します。「キャンセル」を選ぶと、次回の起動時にもう一度確認します。"] =

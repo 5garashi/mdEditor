@@ -201,6 +201,8 @@ public partial class MainWindow : Window
     private bool _pdfExportActive;
     private readonly WindowFullscreen _fullscreen = new();
     private TaskCompletionSource? _previewRendered;
+    // Set while Edge's print screen is open; the page reports when it closes.
+    private TaskCompletionSource? _printClosed;
     private CoreWebView2Environment? _environment;
     // The preview in its own window, and the last scroll position sent to it.
     private PreviewWindow? _previewWindow;
@@ -748,6 +750,12 @@ public partial class MainWindow : Window
             case "exportPdf":
                 await ExportPdfAsync();
                 break;
+            case "print":
+                await PrintDocumentAsync();
+                break;
+            case "printClosed":
+                _printClosed?.TrySetResult();
+                break;
             case "exportPng":
                 await ExportPngAsync();
                 break;
@@ -1265,7 +1273,7 @@ public partial class MainWindow : Window
             FileName = _filePath is null ? _importName ?? Strings.Tr("新しい文書.md") : Path.GetFileName(_filePath),
             InitialDirectory = _filePath is null ? _suggestFolder ?? string.Empty : string.Empty
         };
-        if (dialog.ShowDialog(this) != true)
+        if (SaveDialogName.Show(dialog, this) != true)
         {
             return false;
         }
@@ -1732,7 +1740,7 @@ public partial class MainWindow : Window
 
             Directory.CreateDirectory(assets);
             File.WriteAllBytes(Path.Combine(assets, file), data);
-            return $"{Uri.EscapeDataString(name + FilesSuffix)}/{file}";
+            return $"{LinkPath.Part(name + FilesSuffix)}/{file}";
         }
 
         // Images and links missing beside the file resolve from the page's own
@@ -2119,7 +2127,7 @@ public partial class MainWindow : Window
             AddExtension = true,
             FileName = "fix-rules.json"
         };
-        if (dialog.ShowDialog(this) == true)
+        if (SaveDialogName.Show(dialog, this) == true)
         {
             WriteFixRules(dialog.FileName, json, "自動修正のルールを書き出せませんでした。");
         }
@@ -2244,7 +2252,7 @@ public partial class MainWindow : Window
 
             return new Dictionary<string, string>
             {
-                ["src"] = $"{Uri.EscapeDataString(imagesName)}/{file}",
+                ["src"] = $"{LinkPath.Part(imagesName)}/{file}",
                 ["alt"] = image.AltText ?? string.Empty
             };
         });
@@ -2352,10 +2360,13 @@ public partial class MainWindow : Window
 
     private static string EscapeAlt(string text) => text.Replace("\\", "\\\\").Replace("[", "\\[").Replace("]", "\\]");
 
-    // A relative path as a Markdown link target: each part escaped (spaces,
-    // parentheses, and non-ASCII stay safe), separated by "/".
-    private static string EscapeImagePath(string relative) =>
-        string.Join("/", relative.Split('/', '\\').Select(part => Uri.EscapeDataString(part)));
+    // A relative path as a link target: names as they are, only what would break the
+    // link written as %XX (see LinkPath), separated by "/".
+    private static string EscapeImagePath(string relative) => LinkPath.Of(relative);
+
+    // The same path as versions before 1.0.26 wrote it (every non-ASCII letter as %XX).
+    private static string OldEscapedPath(string relative) =>
+        string.Join("/", relative.Split('/', '\\').Select(Uri.EscapeDataString));
 
     // Dropped files and pasted pictures go in at the cursor. Images, videos, and
     // other files are put in a "name_files" folder beside the document (or used
@@ -3974,7 +3985,7 @@ public partial class MainWindow : Window
             InitialDirectory = _filePath is null ? _suggestFolder ?? string.Empty : string.Empty
         };
         Activate();
-        return dialog.ShowDialog(this) == true ? dialog.FileName : null;
+        return SaveDialogName.Show(dialog, this) == true ? dialog.FileName : null;
     }
 
     // Save as PNG: the whole preview as pictures; a long document is split into
@@ -4397,7 +4408,8 @@ public partial class MainWindow : Window
                 var relative = Path.GetRelativePath(documentFolder, file);
                 if (markdown.Contains(relative, StringComparison.OrdinalIgnoreCase)
                     || markdown.Contains(relative.Replace('\\', '/'), StringComparison.OrdinalIgnoreCase)
-                    || markdown.Contains(EscapeImagePath(relative), StringComparison.OrdinalIgnoreCase))
+                    || markdown.Contains(EscapeImagePath(relative), StringComparison.OrdinalIgnoreCase)
+                    || markdown.Contains(OldEscapedPath(relative), StringComparison.OrdinalIgnoreCase))
                 {
                     result.Add(file);
                 }
@@ -4468,7 +4480,7 @@ public partial class MainWindow : Window
                     copies.Add(new ZipCopy(name, local.Path, null));
                 }
 
-                text = ReplaceLinkUrl(text, url, filesName + "/" + Uri.EscapeDataString(name) + local.Suffix);
+                text = ReplaceLinkUrl(text, url, filesName + "/" + LinkPath.Part(name) + local.Suffix);
                 continue;
             }
 
@@ -4493,7 +4505,7 @@ public partial class MainWindow : Window
                 copies.Add(new ZipCopy(downloaded, null, bytes));
             }
 
-            text = ReplaceLinkUrl(text, url, filesName + "/" + Uri.EscapeDataString(downloaded) + uri.Fragment);
+            text = ReplaceLinkUrl(text, url, filesName + "/" + LinkPath.Part(downloaded) + uri.Fragment);
         }
 
         return (text, copies, notFetched);
@@ -4908,6 +4920,71 @@ public partial class MainWindow : Window
         }
         finally
         {
+            _pdfExportActive = false;
+            SendDocumentInfo();
+        }
+    }
+
+    // Print (Ctrl+P): the preview alone in the day palette, on Edge's print screen (where the
+    // printer, copies, pages, and paper are chosen). The page opens the print screen and says
+    // when it closes; until then the preview stays drawn for paper.
+    private async Task PrintDocumentAsync()
+    {
+        // One output at a time: PDF, PNG, Word, and printing all redraw the preview.
+        if (_pdfExportActive)
+        {
+            return;
+        }
+
+        _pdfExportActive = true;
+        try
+        {
+            _previewTimer.Stop();
+            var rendered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            _previewRendered = rendered;
+            SendPreview(notifyRendered: true, forPrint: true);
+            var finished = await Task.WhenAny(rendered.Task, Task.Delay(TimeSpan.FromSeconds(15)))
+                           == rendered.Task;
+            _previewRendered = null;
+            if (!finished && MessageBox.Show(
+                    Strings.Tr("図や数式の描画が15秒以内に終わりませんでした。このまま印刷しますか？"),
+                    Strings.Tr("印刷"),
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            // The margins are filled with the control's background, not with CSS (Identity 4-3 (5)).
+            EditorWebView.DefaultBackgroundColor = System.Drawing.Color.White;
+            var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            _printClosed = closed;
+            SendToPage(new
+            {
+                type = "print",
+                // Edge offers this as the file name when "Save as PDF" is chosen there.
+                title = Path.GetFileNameWithoutExtension(DocumentDisplayName),
+                paper = (_paper == "auto" ? RegionPaper() : _paper) == "letter" ? "letter" : "A4",
+                pageNumbers = _pdfPageNumbers,
+            });
+            await closed.Task;
+        }
+        catch (Exception ex) when (ex is COMException or InvalidOperationException)
+        {
+            ShowFileError("印刷を開始できません。少し待ってから、もう一度お試しください", ex);
+        }
+        finally
+        {
+            _printClosed = null;
+            try
+            {
+                ApplyTheme();
+                SendPreview();
+            }
+            catch (Exception ex) when (ex is COMException or InvalidOperationException or ObjectDisposedException)
+            {
+            }
+
             _pdfExportActive = false;
             SendDocumentInfo();
         }

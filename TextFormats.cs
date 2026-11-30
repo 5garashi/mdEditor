@@ -689,7 +689,7 @@ internal static class MailImport
                     part.Content.DecodeTo(target);
                 }
 
-                return saved[id] = $"{Uri.EscapeDataString(imagesName)}/{file}";
+                return saved[id] = $"{LinkPath.Part(imagesName)}/{file}";
             });
             text.Append(HtmlImport.ToMarkdown(html, null, _ => true).Markdown.Trim());
         }
