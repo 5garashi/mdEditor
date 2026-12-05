@@ -129,6 +129,7 @@
       unfixMath: "元に戻す",
       fixRuleMath: "数式の $ が抜けた書き方を数式に直す（組み込み）",
       fixRuleEmphasis: "強調の ** がそのまま表示される書き方を <strong> に直す（組み込み）",
+      fixRuleListMathIndent: "一覧の中の $$ の数式の行を、項目の下げにそろえる（組み込み）",
       fixRule: "直す",
       unfixRule: "元に戻す",
       fixAll: "すべて直す",
@@ -499,6 +500,7 @@
       unfixMath: "恢复原样",
       fixRuleMath: "将丢失了 $ 的公式写法改为公式（内置）",
       fixRuleEmphasis: "将强调的 ** 被原样显示的写法改为 <strong>（内置）",
+      fixRuleListMathIndent: "将列表中 $$ 公式各行的缩进与所在列表项对齐（内置）",
       fixRule: "修正",
       unfixRule: "恢复原样",
       fixAll: "全部修正",
@@ -869,6 +871,7 @@
       unfixMath: "Put back",
       fixRuleMath: "Make math that lost its $ into math (built in)",
       fixRuleEmphasis: "Change bold whose ** shows as written to <strong> (built in)",
+      fixRuleListMathIndent: "Align the lines of $$ math in a list with the item's indent (built in)",
       fixRule: "Fix",
       unfixRule: "Put back",
       fixAll: "Fix all",
@@ -2207,8 +2210,62 @@
     const inner = piece.slice(marks, -marks);
     return marks === 3 ? `<strong><em>${inner}</em></strong>` : `<strong>${inner}</strong>`;
   };
-  // Fix rules: what a document is fixed in when it opens. Two are built in (math that lost its
-  // $, and bold whose ** shows), and the others are regular expressions: the marks that
+  // $$ math in a list item whose lines are not indented as far as its opening $$ (Copilot
+  // writes "  $$" under "- item" and the formula and the closing $$ from the left edge).
+  // GitHub and the preview read it as math in the item, but Markdown ends the item at the
+  // first such line. Each such line, up to the closing $$, is indented as the opening $$ is,
+  // after the same > marks in a quote. Math with a blank line before its closing $$, or never
+  // closed, is left as it is, as the preview leaves it.
+  const listMathSkipped = new Set(["FencedCode", "CodeBlock", "InlineCode", "HTMLBlock", "Comment", "CommentBlock"]);
+  const quotePrefix = /^(?:[ \t]*>[ \t]?)*/;
+  const findListMathIndent = (text) => {
+    const tree = markdownLanguage.parser.parse(text);
+    const lines = [];
+    for (let from = 0; from <= text.length;) {
+      const end = text.indexOf("\n", from);
+      const to = end < 0 ? text.length : end;
+      const content = text.slice(from, to).replace(/\r$/, "");
+      const quote = content.match(quotePrefix)[0];
+      lines.push({ from, quote: (quote.match(/>/g) ?? []).length, start: from + quote.length, rest: content.slice(quote.length) });
+      if (end < 0) break;
+      from = end + 1;
+    }
+    const inList = (position) => {
+      for (let node = tree.resolveInner(position, 1); node; node = node.parent) {
+        if (listMathSkipped.has(node.name)) return false;
+        if (node.name === "ListItem") return true;
+      }
+      return false;
+    };
+    const found = [];
+    for (let index = 0; index < lines.length; index += 1) {
+      const opening = lines[index].rest.match(/^( +)\$\$[ \t]*$/);
+      if (!opening || !inList(lines[index].start + opening[1].length)) continue;
+      const indent = opening[1].length;
+      const short = [];
+      let closed = false;
+      let next = index + 1;
+      for (; next < lines.length; next += 1) {
+        const line = lines[next];
+        if (line.quote !== lines[index].quote || !line.rest.trim()) break;
+        const spaces = line.rest.match(/^ */)[0].length;
+        // The whole line, so the notice's example shows the formula, not only new spaces.
+        if (spaces < indent && !line.rest.startsWith("\t")) {
+          short.push({ from: line.start, to: line.start + line.rest.length, insert: " ".repeat(indent) + line.rest.slice(spaces) });
+        }
+        if (line.rest.trim() === "$$") {
+          closed = true;
+          break;
+        }
+      }
+      if (closed) found.push(...short);
+      index = next;
+    }
+    return found;
+  };
+  // Fix rules: what a document is fixed in when it opens. Three are built in (math that lost
+  // its $, bold whose ** shows, and $$ math in a list not indented as its item), and the
+  // others are regular expressions: the marks that
   // Gemini, ChatGPT, Claude, Copilot, and Grok leave in what is copied from them come with
   // mdEditor, and the user can add their own. Each says when it applies: on opening (fixed,
   // and the notice can put it back), asking in the notice, or only when run by hand from the
@@ -2222,7 +2279,9 @@
     emphasis: {
       name: "fixRuleEmphasis", notice: "noticeEmphasis", noticeDone: "noticeEmphasisDone", fixLabel: "fixEmphasis", unfixLabel: "unfixEmphasis",
       find: (text) => findBrokenEmphasis(text).map((piece) => ({ ...piece, insert: restoreBrokenEmphasis(text.slice(piece.from, piece.to), piece) }))
-    }
+    },
+    // Told in the notice as the rules from a file are (by its name), with no sentences of its own.
+    listMathIndent: { name: "fixRuleListMathIndent", find: findListMathIndent }
   };
   // The rules that come with mdEditor. Marks that only point at a source the copy does not
   // have are removed on opening; changes to how math or lists are written only ask, except
@@ -2280,6 +2339,7 @@
       // Settings before 1.0.18 could set math to only ask.
       { id: "math", builtin: true, when: displaySettings.mathFix === false ? "ask" : "open", enabled: true },
       { id: "emphasis", builtin: true, when: "open", enabled: true },
+      { id: "listMathIndent", builtin: true, when: "open", enabled: true },
       ...fixPresets.map(presetRule)
     ]
   });
@@ -2546,7 +2606,7 @@
       const [rule] = fixes;
       const state = fixStates.get(rule.id);
       const example = visibleExample(state.example);
-      const builtin = builtinFixes[rule.id];
+      const builtin = builtinFixes[rule.id]?.notice ? builtinFixes[rule.id] : null;
       fixButton.textContent = t(builtin ? (state.pieces ? builtin.unfixLabel : builtin.fixLabel) : (state.pieces ? "unfixRule" : "fixRule"));
       sentences.push({
         text: builtin ? t(state.pieces ? builtin.noticeDone : builtin.notice)(state.count, example)

@@ -67,6 +67,8 @@ internal static class MarkdownPipelines
         builder.Extensions.AddIfNotAlready<GfmDetailsExtension>();
         builder.Extensions.Add(new LineBreaksExtension(lineBreaks));
         builder.Extensions.Add(new HeadingMathExtension());
+        // Last, so it keeps the list item parsers the extensions above set.
+        builder.Extensions.Add(new LazyListMathExtension());
         return builder.Build();
     }
 }
@@ -529,6 +531,123 @@ internal sealed class LatexEnvironmentBlockParser : BlockParser
         block.AppendLine(ref line, processor.Column, processor.LineIndex, processor.CurrentLineStartPosition, processor.TrackTrivia);
         block.UpdateSpanEnd(line.End);
         return BlockState.BreakDiscard;
+    }
+}
+
+// $$ math opened in a list item, whose lines below are not indented as far as the item
+// (Copilot writes "  $$" under "- item" and then the formula and the closing $$ from the left
+// edge), or in a quote, whose lines below have no > ("> $$", then "x" and "$$"). Markdown ends
+// the item or the quote at the first such line, so the math closed empty and the closing $$
+// opened another one, pairing every $$ after it the wrong way. GitHub (and, for lists, VS
+// Code's Markdown Preview Enhanced) keeps the formula in the item or the quote up to its
+// closing $$, and so does mdEditor now. Only when that closing line comes before any blank
+// line: math never closed still ends with its item or quote, so it does not take the
+// paragraphs after it.
+internal sealed class LazyListMathExtension : IMarkdownExtension
+{
+    public void Setup(MarkdownPipelineBuilder pipeline)
+    {
+        var index = pipeline.BlockParsers.FindIndex(parser => parser.GetType() == typeof(ListBlockParser));
+        if (index >= 0)
+        {
+            // The item parsers as the other extensions left them (lettered lists, initials).
+            var lists = new LazyMathListBlockParser();
+            lists.ItemParsers.Clear();
+            lists.ItemParsers.AddRange(((ListBlockParser)pipeline.BlockParsers[index]).ItemParsers);
+            pipeline.BlockParsers[index] = lists;
+        }
+
+        index = pipeline.BlockParsers.FindIndex(parser => parser.GetType() == typeof(QuoteBlockParser));
+        if (index >= 0)
+        {
+            pipeline.BlockParsers[index] = new LazyMathQuoteBlockParser();
+        }
+    }
+
+    public void Setup(MarkdownPipeline pipeline, IMarkdownRenderer renderer)
+    {
+    }
+
+    private sealed class LazyMathListBlockParser : ListBlockParser
+    {
+        public override BlockState TryContinue(BlockProcessor processor, Block block)
+        {
+            // The line goes on to the math as it is: the item takes none of its indent.
+            if (block is ListItemBlock item && processor.Indent < item.ColumnWidth && OpenMathGoesOn(processor, block))
+            {
+                return BlockState.Continue;
+            }
+
+            return base.TryContinue(processor, block);
+        }
+    }
+
+    private sealed class LazyMathQuoteBlockParser : QuoteBlockParser
+    {
+        public override BlockState TryContinue(BlockProcessor processor, Block block)
+        {
+            if (processor.CurrentChar != '>' && OpenMathGoesOn(processor, block))
+            {
+                return BlockState.Continue;
+            }
+
+            return base.TryContinue(processor, block);
+        }
+    }
+
+    // $$ math opened in the container and not closed yet, and closed before a blank line.
+    private static bool OpenMathGoesOn(BlockProcessor processor, Block container) =>
+        !processor.IsBlankLine && processor.LastBlock is MathBlock { Parser: MathBlockParser } math
+        && Inside(math, container) && ClosedBeforeBlankLine(processor.Line);
+
+    private static bool Inside(Block block, Block container)
+    {
+        for (var parent = block.Parent; parent is not null; parent = parent.Parent)
+        {
+            if (parent == container)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // This line, or one after it before a blank line, is a closing $$ on its own. The
+    // slice's text is the whole document.
+    private static bool ClosedBeforeBlankLine(StringSlice line)
+    {
+        var text = line.Text;
+        var start = line.Start;
+        while (start < text.Length)
+        {
+            var end = text.IndexOf('\n', start);
+            if (end < 0)
+            {
+                end = text.Length;
+            }
+
+            // In a quote, the line without its > marks (a line of only > is blank).
+            var content = text.AsSpan(start, end - start).Trim();
+            while (content.StartsWith(">"))
+            {
+                content = content[1..].Trim();
+            }
+
+            if (content.IsEmpty)
+            {
+                return false;
+            }
+
+            if (content.SequenceEqual("$$"))
+            {
+                return true;
+            }
+
+            start = end + 1;
+        }
+
+        return false;
     }
 }
 

@@ -3,7 +3,7 @@
   概要 / Description: mdEditor を変えたときに、どのテストを動かし、どう報告するか / Which tests to run when mdEditor changes, and how to report them
   作成者 / Author: 5garashi.com設計事務所 / 5garashi.com Design Office
   作成日 / Created: 2026-11-02
-  版 / Version: 1.0.26
+  版 / Version: 1.0.27
   ライセンス / License: MIT
   SPDX-License-Identifier: MIT
 -->
@@ -30,6 +30,7 @@ mdEditor のファイルを変えたら、この文書に従ってテストを�
 
 - 共通のルール「不具合を直したら、水平展開する」の例集めの自動テストは、`targets\mdeditor\test_written_elsewhere.py` である。ほかの環境では正しい書き方を、mdEditor が書き換えず、意図どおりに表示することを確かめる。
 - 表示の読み取り・自動修正のルール・HTML などからの変換を変えたときは、見つけた例をこのファイルに足し、`run.cmd mdeditor -k test_written_elsewhere`（約 2 分）で動かす。
+- 一覧の項目・引用の中で開いた `$$` の数式が、下げの足りない行や `>` のない行に続くときは、閉じる `$$` まで項目・引用の中の数式として読む（`GfmExtensions.cs` の `LazyListMathExtension`、GitHub と同じ）。一覧の中のものは、開くときに組み込みの自動修正のルール（`wwwroot/app.js` の `findListMathIndent`）が下げをそろえる。変えたときは `test_release_1027.py` と `test_written_elsewhere.py` の `list-math`・`quote-math` の例を動かす。
 - 複数行の `$$ … $$` は、区切りと式が同じ行にあるもの、引用・リスト内、従来の区切りだけの行をコーパスで確認する。コード内・金額・閉じていない式・空行をまたぐ式は、数式と取り違えず本文を保つことも確認する。`test_multiline_dollar_math_exports` では HTML・Word・PDF に数式として保存されることを確認する。
 
 ## GitHub 変換と GitHub 表示を変えたとき

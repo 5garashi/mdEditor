@@ -209,11 +209,12 @@ button.primary:hover {
   display: flex;
   flex: 0 0 auto;
   flex-wrap: wrap;
-  min-height: 72px;
+  /* Identity 9-1 (10): the logotype (H = 48px) is the tallest, with H/8 above and below. */
+  min-height: 60px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 18px;
+  padding: 6px 18px;
   border-bottom: 3px solid var(--ink);
   background: var(--head);
 }
@@ -222,7 +223,8 @@ button.primary:hover {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 16px;
+  /* The app name H/2 to the right of the logotype (Identity 9-1 (7)). */
+  gap: 24px;
 }
 
 .brand-bar picture {
@@ -230,25 +232,26 @@ button.primary:hover {
   flex: 0 0 auto;
 }
 
+/* Identity 9-1 (6): the logotype H = 48px tall, and the mark's drawing 0.7H. */
 .brand-logo {
   display: block;
-  width: 132px;
-  height: 52px;
-  object-fit: contain;
+  width: auto;
+  height: 48px;
 }
 
 .brand-lockup h1 {
   margin: 0;
-  font-size: 22px;
+  color: var(--ink);
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: 0.03em;
   line-height: 1.2;
 }
 
 .brand-mark {
-  width: 48px;
-  height: 44px;
-  object-fit: contain;
+  display: block;
+  width: auto;
+  height: 34px;
 }
 
 .toolbar {
@@ -475,9 +478,15 @@ body.drop-insert .editor-pane {
   margin-inline: 24px;
 }
 
+/* Type C in Identity 9-1 (7): the document and its state, 14px or larger and W6 or heavier. */
 .brand-bar #document-name {
   flex: 0 1 auto;
   min-width: 0;
+  font-weight: 600;
+}
+
+.brand-bar #save-state {
+  font-weight: 600;
 }
 
 /* The menu (Settings, Keys, About) at the right of the header; its right margin keeps
@@ -1983,22 +1992,23 @@ body.capture-export .preview-content {
     height: 3px;
   }
 
+  /* Identity 9-1 (9): narrow windows take H down to 32px first (the mark, the gap, and
+     the margins follow it); the name stays 17px. The 44px buttons are then the tallest. */
   .brand-bar {
-    min-height: 64px;
+    min-height: 52px;
+    padding-block: 4px;
+  }
+
+  .brand-lockup {
+    gap: 16px;
   }
 
   .brand-logo {
-    width: 110px;
-    height: 44px;
-  }
-
-  .brand-lockup h1 {
-    font-size: 19px;
+    height: 32px;
   }
 
   .brand-mark {
-    width: 40px;
-    height: 38px;
+    height: 22px;
   }
 }
 
