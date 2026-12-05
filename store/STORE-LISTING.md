@@ -74,9 +74,8 @@ Made for everyone
 Available in Japanese, English, and Simplified Chinese. Made by 5garashi.com Design Office. Open About from the Menu in the app for the company, support, and privacy policy links.
 
 **What's new in this version:**
-- Print: the Print button on the toolbar or Ctrl+P prints the preview alone, on a white page with the paper size and page numbers chosen for PDFs. You choose the printer, copies, and pages on Edge's print screen. Until now, Ctrl+P printed the whole screen, buttons and editor included.
-- Save dialogs select the file name without its extension, so typing a new name keeps the extension.
-- When you open a PDF, Word document, or similar file, the links to its images now keep the opened file's name as it is. Until now, Japanese and Chinese names were written as codes such as "%E5%BB%BA…", which made them hard to read.
+- Math in a list now shows correctly when only the opening `$$` is indented and the formula and the closing `$$` are left unindented, as AI chats sometimes write it. Until now, the `$$` marks after it were paired the wrong way, and the rest of the document showed as math errors. Math in block quotes is handled the same way.
+- When a document opens, mdEditor now indents these lines to match the opening `$$`. The notice tells you, and Put back restores what was written. Math written either way shows correctly.
 
 **Features (bullets):**
 - Open PDF and Word files as Markdown, offline
@@ -193,9 +192,8 @@ PDF や Word で保存する
 日本語・英語・簡体字中国語に対応します。5garashi.com Design Office が作りました。会社紹介・サポート・プライバシーポリシーは、アプリの「メニュー」の「このアプリについて」から開けます。
 
 **このバージョンの新機能:**
-- 印刷: ツールバーの「印刷」か Ctrl+P で、プレビューだけを、PDF と同じ用紙とページ番号の白地で印刷します。プリンター・部数・ページは、Edge の印刷画面で選べます。これまでの Ctrl+P は、ボタンや編集欄を含む画面をそのまま印刷していました。
-- 保存のダイアログで、ファイル名の拡張子より前を選ぶようにしました。名前を打つと、拡張子は残ります。
-- PDF や Word などを開いたとき、画像へのリンクに、開いたファイルの名前をそのまま書くようにしました。これまでは、日本語や中国語の名前が「%E5%BB%BA…」のような符号で書かれ、読みにくくなっていました。
+- 一覧の中の数式で、始まりの `$$` だけを下げ、式と終わりの `$$` を下げていないもの（AI のチャットが出すことがある書き方）を、数式として表示するようにしました。これまでは、その後の `$$` の組み合わせがずれて、文書の終わりまで数式のエラーになっていました。引用の中の数式も同じです。
+- 開いたときに、この書き方の行を、始まりの `$$` と同じだけ下げるようにしました。直したことはお知らせ欄に出て、「元に戻す」で元の書き方に戻せます。どちらの書き方でも、数式として表示します。
 
 **製品の機能（箇条書き）:**
 - PDF や Word を Markdown として開ける。PC の中だけで変換
@@ -294,9 +292,8 @@ PDF や Word で保存する
 支持日语、英语和简体中文。由 5garashi.com Design Office 制作。可以从应用“菜单”中的“关于此应用”打开公司介绍、支持和隐私政策的链接。
 
 **此版本的新功能：**
-- 打印：点击工具栏上的“打印”或按 Ctrl+P，只打印预览，使用与 PDF 相同的纸张和页码，并以白色页面打印。可以在 Edge 的打印界面中选择打印机、份数和页面。以前按 Ctrl+P 会把包括按钮和编辑区在内的整个界面原样打印出来。
-- 保存对话框现在只选中文件名中扩展名之前的部分，输入新名称时会保留扩展名。
-- 打开 PDF、Word 等文件时，指向图片的链接现在会直接使用所打开文件的名称。以前，日文或中文名称会被写成“%E5%BB%BA…”这样的编码，难以阅读。
+- 列表中的公式，即使只有开头的 `$$` 缩进，公式正文和结尾的 `$$` 都未缩进（AI 聊天有时会生成这种格式），现在也能正常显示。此前，这种格式会导致后续的 `$$` 错误配对，公式错误会一直显示到文档末尾。引用块中的公式也同样处理。
+- 现在，打开文档时，mdEditor 会把这些行缩进到与开头的 `$$` 对齐。通知栏会提示已调整，点击“恢复原样”即可还原原来的写法。无论哪种写法，公式都能正常显示。
 
 **产品功能（要点）:**
 - 把 PDF 和 Word 作为 Markdown 打开，在电脑中转换
@@ -339,7 +336,7 @@ PDF や Word で保存する
 - Reserve the name in Partner Center and confirm it is available. Use the same spelling ("5garashi.com Design Office") in the Store, the app, and the website.
 - Replace the privacy or support links if the final URLs differ. The company URL in the app is `https://www.5garashi.com/`.
 - "Worldwide" distribution and "all languages" are different settings. The app supports Japanese, English, and Simplified Chinese (1.0.15) only. Since 1.0.15 the package declares ja-JP, en-US, and zh-CN, so Partner Center expects a listing in each of the three languages; the zh-CN text and its screenshots are above. The Chinese text has not been reviewed by a native speaker.
-- The screenshots are in `docs/images/` (1366 x 768 window, 90% zoom), in Japanese (`.ja`), English (`.en`), and Simplified Chinese (`.zh-CN`). All except `5-save-as` were retaken with 1.0.26 on 2026-11-30 (the Print button on the toolbar), with the kit in the git-ignored `local/storeshots/` (make_docs.py writes the documents in each language, run.cmd takes the shots through appAutoTester, place.py copies them here; see its README). Each language uses its own documents: an inspection report with a chart for 2, 3, 4, 9, and 10, a weekly report for 6, a venue map for 8, and an AI-chat answer for 11; 1-main shows the 3D model of samples/diagram-test (21-1). `10-pdf-open` (listed first to lead with PDF import) puts page 1 of the report PDF beside the window that opened it as Markdown; `9-pdf` (listed second) puts the window beside page 1 of the PDF it saved, with its page number. `11-ai-chat` (listed third) shows the default fix rules fixing bold and offering to rewrite `\(…\)` math. `7-3d-model` is not in the Store list (1-main shows the same model) but stays in the READMEs. `5-save-as` (the Save as type list, no toolbar) was kept from 1.0.23. The window shots are 1352 x 761 (the visible frame of a 1366 x 768 window) and `5-save-as` is a crop, so upload the copies in `artifacts/store-shots/` instead: each sits on the 1366 x 768 ground of 3, 9, and 10 (5-save-as at 1.5 times). Upload the screenshots in the listed order; ten is the Store maximum. Retake them when the screen changes.
+- The screenshots are in `docs/images/` (1366 x 768 window, 90% zoom), in Japanese (`.ja`), English (`.en`), and Simplified Chinese (`.zh-CN`). All except `5-save-as` were retaken with 1.0.26 on 2026-11-30 (the Print button on the toolbar), with the kit in the git-ignored `local/storeshots/` (make_docs.py writes the documents in each language, run.cmd takes the shots through appAutoTester, place.py copies them here; see its README). Each language uses its own documents: an inspection report with a chart for 2, 3, 4, 9, and 10, a weekly report for 6, a venue map for 8, and an AI-chat answer for 11; 1-main shows the 3D model of samples/diagram-test (21-1). `10-pdf-open` (listed first to lead with PDF import) puts page 1 of the report PDF beside the window that opened it as Markdown; `9-pdf` (listed second) puts the window beside page 1 of the PDF it saved, with its page number. `11-ai-chat` (listed third) shows the default fix rules fixing bold and offering to rewrite `\(…\)` math. `7-3d-model` is not in the Store list (1-main shows the same model) but stays in the READMEs. `5-save-as` (the Save as type list, no toolbar) was kept from 1.0.23. The window shots are 1352 x 761 (the visible frame of a 1366 x 768 window) and `5-save-as` is a crop, so upload the copies in `artifacts/store-shots/` instead: each sits on the 1366 x 768 ground of 3, 9, and 10 (5-save-as at 1.5 times). Upload the screenshots in the listed order; ten is the Store maximum. Retake them when the screen changes. The header sizes changed in 1.0.27 (Identity 9-1: logotype 48px, mark 34px, app name 17px); the shots still show the 1.0.26 header until they are retaken.
 - The map screenshot (`8-map`, listed tenth) shows OpenStreetMap map tiles. Keep the credit "© OpenStreetMap contributors" visible; do not crop it out.
   地図のスクリーンショット（`8-map`、一覧の 10 番目）には OpenStreetMap の地図が写っています。右下の「© OpenStreetMap contributors」を切り取らないでください。
 - Partner Center limits: What's new 1,500 characters, each feature 200 characters (up to 20), each screenshot caption 200 characters (up to 10 screenshots).
