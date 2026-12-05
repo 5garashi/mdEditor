@@ -12,6 +12,16 @@
 
 The version number lives in [VERSION](./VERSION). Add each new version at the top, with a `## version — date` heading (used as the GitHub Release notes).
 
+## 1.0.27 — 2026-12-05
+
+- 一覧の項目の中の `$$` の数式で、始まりの `$$` だけを下げ、式と終わりの `$$` を下げずに書いたもの（Copilot などが出す書き方）を、GitHub と同じく、項目の中の数式として表示するようにした。これまでは、項目がそこで終わったとみなして数式が空になり、その後の `$$` の組み合わせがずれて、文書の終わりまで本文が数式のエラーになっていた。引用の中の一覧も同じ。引用の中で、式と終わりの `$$` の行に `>` を付けずに書いたものも、GitHub と同じく、引用の中の数式として表示する。
+- 開くときに、この書き方の式と終わりの `$$` を、始まりの `$$` と同じだけ下げて直すようにした（組み込みの自動修正のルール「一覧の中の $$ の数式の行を、項目の下げにそろえる」）。直したことはお知らせ欄に出て、「元に戻す」で元の書き方に戻せる。元の書き方のままでも、数式として表示する。
+- 画面のヘッダーの寸法を、5garashi.com Design Office Identity 9-1 に合わせた（ロゴタイプの高さ 48px、マーク 34px、アプリの名前 17px、帯の高さ 60px。狭い画面ではロゴタイプを 32px にする）。
+
+- $$ math in a list item written with only the opening `$$` indented, and the formula and the closing `$$` left unindented (as Copilot and other tools may write it), now shows as math in the item, as on GitHub. Until now, the item was taken to end there: the math came out empty, the `$$` marks after it were paired out of step, and the rest of the document showed as math errors. Lists in quotes are handled the same way. In a quote, a formula and its closing `$$` written without `>` now also show as math in the quote, as on GitHub.
+- When a document opens, such a formula and its closing `$$` are now indented as far as the opening `$$` (the built-in fix rule "Align the lines of $$ math in a list with the item's indent"). The notice tells you, and Put back restores what was written. Either way, it shows as math.
+- The header sizes now follow 5garashi.com Design Office Identity 9-1: the logotype is 48px tall, the mark 34px, the app name 17px, and the header band 60px tall. In narrow windows, the logotype is 32px tall.
+
 ## 1.0.26 — 2026-12-01
 
 - 印刷を足した。ツールバーの「印刷」か Ctrl+P で、プレビューだけを、PDF と同じく昼の配色の白地で、用紙（A4・Letter）とページ番号の設定どおりに印刷する。Edge の印刷画面で、プリンター・部数・ページ・用紙の向きを選べる。印刷画面を閉じると、画面は元に戻る。キーは「キー操作」で変えられる。別ウィンドウのプレビューで Ctrl+P を押しても印刷する。
